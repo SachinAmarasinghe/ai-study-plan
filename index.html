@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Application Engineer Study Plan</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      try {
+        var t = localStorage.getItem('aiplan.theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>AI Application Engineer Study Plan</h1>
+        <p class="sub" id="weekLine">Loading…</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn icon" id="syncBtn" title="Sync settings">
+          <span class="dot" id="syncDot"></span><span id="syncLabel">Sync</span>
+        </button>
+        <button type="button" class="btn icon" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary card" aria-live="polite">
+      <div class="summary-row">
+        <div>
+          <div class="label">Overall progress</div>
+          <div class="big" id="overallPct">0%</div>
+          <div class="muted" id="overallCount"></div>
+        </div>
+        <div class="status" id="trackStatus"></div>
+      </div>
+      <div class="bar large"><span id="overallBar"></span></div>
+    </section>
+
+    <div id="phases"></div>
+
+    <footer class="foot muted">
+      Progress is saved in this browser and, once connected, in a private GitHub Gist.
+    </footer>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="dlg">
+      <h2>Settings &amp; sync</h2>
+
+      <label>Plan start date (a Monday)
+        <input type="date" id="startDate" required>
+      </label>
+
+      <fieldset>
+        <legend>Sync across devices (GitHub Gist)</legend>
+        <p class="muted small">Create a fine-grained GitHub token with only <strong>Gists: Read and write</strong> permission, and paste it here on each device. Leave Gist ID empty on your first device and one is created for you. Then copy that ID to your other devices.</p>
+        <label>GitHub token
+          <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+        </label>
+        <label>Gist ID
+          <input type="text" id="gistId" autocomplete="off" placeholder="Created automatically on first sync">
+        </label>
+        <p class="small" id="syncMsg"></p>
+      </fieldset>
+
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="disconnectBtn">Disconnect</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="closeBtn">Close</button>
+        <button type="button" class="btn primary" id="saveBtn">Save &amp; sync</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
